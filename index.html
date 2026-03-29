@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Soung Layhorth — Software Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080c10;
+      --surface: #0e1420;
+      --border: #1a2235;
+      --accent: #00d4ff;
+      --accent2: #7c3aed;
+      --text: #e8edf5;
+      --muted: #5a6a80;
+      --card: #0c1219;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .font-display { font-family: 'Syne', sans-serif; }
+    .font-mono { font-family: 'DM Mono', monospace; }
+
+    /* Noise overlay */
+    .noise {
+      position: relative;
+    }
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* Glow orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+      top: -200px; left: -200px;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 70%);
+      bottom: 100px; right: -150px;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(8,12,16,0.8);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .nav-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      transition: color 0.2s;
+      text-transform: uppercase;
+    }
+    .nav-link:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-name .highlight {
+      background: linear-gradient(135deg, var(--accent) 0%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Typewriter */
+    .typewriter {
+      font-family: 'DM Mono', monospace;
+      font-size: 1rem;
+      color: var(--accent);
+      border-right: 2px solid var(--accent);
+      animation: blink 0.75s step-end infinite;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* Accent line */
+    .accent-line {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), #a855f7);
+      border-radius: 2px;
+    }
+
+    /* Section headings */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,212,255,0.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover {
+      border-color: rgba(0, 212, 255, 0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,255,0.1);
+    }
+    .card:hover::before { opacity: 1; }
+
+    /* Skill bars */
+    .skill-bar-track {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), #a855f7);
+      width: 0%;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Timeline */
+    .timeline-line {
+      position: absolute;
+      left: 19px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .timeline-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* Skill badge */
+    .badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .badge:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,212,255,0.06);
+    }
+
+    /* Contact item */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.25s;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .contact-item:hover {
+      border-color: rgba(0,212,255,0.3);
+      background: rgba(0,212,255,0.05);
+    }
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Project tag */
+    .proj-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: rgba(0,212,255,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(0,212,255,0.15);
+    }
+
+    /* Scroll indicator */
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scroll-pulse 2s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.8); }
+    }
+
+    /* Fade-in animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: flex; }
+
+    /* Status dot */
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse-green 2s ease-in-out infinite;
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+    }
+
+    /* Number counter */
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- ====== NAVBAR ====== -->
+<nav>
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="status-dot"></div>
+      <span class="font-mono text-xs text-[var(--muted)]">Available for hire</span>
+    </div>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <a href="mailto:layhorth14@gmail.com"
+       class="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--accent)] text-[var(--accent)] font-mono text-xs tracking-widest uppercase hover:bg-[var(--accent)] hover:text-[var(--bg)] transition-all duration-200">
+      Hire Me
+    </a>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-btn" onclick="toggleMenu()" class="md:hidden text-[var(--muted)]">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden flex-col gap-3 px-6 pb-4 border-t border-[var(--border)] pt-4">
+    <a href="#about" class="nav-link" onclick="toggleMenu()">About</a>
+    <a href="#skills" class="nav-link" onclick="toggleMenu()">Skills</a>
+    <a href="#experience" class="nav-link" onclick="toggleMenu()">Experience</a>
+    <a href="#projects" class="nav-link" onclick="toggleMenu()">Projects</a>
+    <a href="#contact" class="nav-link" onclick="toggleMenu()">Contact</a>
+  </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section id="about" class="relative min-h-screen flex items-center pt-20 z-10">
+  <div class="max-w-6xl mx-auto px-6 w-full py-20">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Text -->
+      <div class="space-y-8">
+        <div class="hero-tag">&#x2F;&#x2F; Software Developer</div>
+
+        <div class="hero-name">
+          <div>SOUNG</div>
+          <div class="highlight">LAYHORTH</div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-sm text-[var(--muted)]">→</span>
+          <div id="typewriter" class="typewriter text-sm"></div>
+        </div>
+
+        <p class="text-[var(--muted)] text-base leading-relaxed max-w-md font-light">
+          Skilled software developer with <span class="text-[var(--text)]">2+ years</span> of experience in mobile and web development.
+          Passionate about building real solutions across modern tech stacks.
+        </p>
+
+        <!-- Stats -->
+        <div class="flex gap-8">
+          <div>
+            <div class="stat-num">2+</div>
+            <div class="text-xs text-[var(--muted)] font-mono uppercase tracking-wider">Years Exp.</div>
+          </div>
+          <div class="w-px bg-[var(--border)]"></div>
+          <div>
+            <div class="stat-num">5+</div>
+            <div class="text-xs text-[var(--muted)] font-mono uppercase tracking-wider">Projects</div>
+          </div>
+          <div class="w-px bg-[var(--border)]"></div>
+          <div>
+            <div class="stat-num">8+</div>
+            <div class="text-xs text-[var(--muted)] font-mono uppercase tracking-wider">Technologies</div>
+          </div>
+        </div>
+
+        <div class="flex gap-4 flex-wrap">
+          <a href="#contact"
+             class="px-6 py-3 rounded-xl bg-[var(--accent)] text-[var(--bg)] font-display font-700 text-sm tracking-wide hover:opacity-90 transition-all hover:shadow-[0_0_30px_rgba(0,212,255,0.3)] active:scale-95">
+            Get In Touch →
+          </a>
+          <a href="#projects"
+             class="px-6 py-3 rounded-xl border border-[var(--border)] text-[var(--text)] text-sm hover:border-[var(--accent)] transition-all font-mono">
+            View Projects
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Profile card -->
+      <div class="flex justify-center md:justify-end">
+        <div class="relative">
+          <!-- Decorative ring -->
+          <div class="absolute -inset-4 rounded-full border border-[var(--border)] opacity-50"></div>
+          <div class="absolute -inset-8 rounded-full border border-[var(--border)] opacity-25 animate-spin" style="animation-duration:20s"></div>
+
+          <!-- Profile image area -->
+        <div class="w-64 h-64 md:w-72 md:h-72 rounded-full border-2 border-[var(--accent)] p-1 relative shadow-[0_0_60px_rgba(0,212,255,0.15)]">
+    
+    <!-- Image container -->
+    <div class="w-full h-full rounded-full bg-gradient-to-br from-[#0e2030] to-[#0a0f1a] overflow-hidden">
+        
+        <img 
+            src="/layhorth.jpg" 
+            alt="Profile"
+            class="w-full h-full object-cover"
+        >
+        
+    </div>
+</div>
+
+          <!-- Floating info chips -->
+          <div class="absolute -left-16 top-8 card px-3 py-2 flex items-center gap-2 rounded-xl shadow-lg">
+            <span class="text-lg">🇰🇭</span>
+            <span class="font-mono text-xs text-[var(--muted)]">Phnom Penh</span>
+          </div>
+          <div class="absolute -right-14 bottom-12 card px-3 py-2 flex items-center gap-2 rounded-xl shadow-lg">
+            <span class="text-green-400 text-xs">●</span>
+            <span class="font-mono text-xs text-[var(--muted)]">Open to work</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+      <span class="font-mono text-xs text-[var(--muted)] uppercase tracking-widest">scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SKILLS ====== -->
+<section id="skills" class="relative z-10 py-24">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="mb-16 fade-up">
+      <div class="section-label mb-3">02 / Skills</div>
+      <div class="section-title">Technical <span style="background:linear-gradient(135deg,var(--accent),#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Arsenal</span></div>
+      <div class="accent-line mt-4"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mb-12">
+
+      <!-- Backend -->
+      <div class="card p-6 fade-up">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12H19M12 5l7 7-7 7"/></svg>
+          </div>
+          <span class="font-display font-700 text-sm uppercase tracking-widest" style="font-family:'Syne',sans-serif">Backend</span>
+        </div>
+        <div class="space-y-4">
+          <div data-skill="PHP / Laravel" data-pct="90"></div>
+          <div data-skill="REST API Development" data-pct="85"></div>
+          <div data-skill="Golang" data-pct="40"></div>
+          <div data-skill="Database Design" data-pct="80"></div>
+        </div>
+      </div>
+
+      <!-- Frontend -->
+      <div class="card p-6 fade-up" style="transition-delay:0.1s">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9l2 2-2 2M13 15h2"/></svg>
+          </div>
+          <span class="font-display font-700 text-sm uppercase tracking-widest" style="font-family:'Syne',sans-serif">Frontend</span>
+        </div>
+        <div class="space-y-4">
+          <div data-skill="HTML5 & CSS3" data-pct="88"></div>
+          <div data-skill="JavaScript" data-pct="75"></div>
+          <div data-skill="Vue.js" data-pct="70"></div>
+          <div data-skill="Tailwind CSS" data-pct="85"></div>
+        </div>
+      </div>
+
+      <!-- Mobile -->
+      <div class="card p-6 fade-up" style="transition-delay:0.2s">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <span class="font-display font-700 text-sm uppercase tracking-widest" style="font-family:'Syne',sans-serif">Mobile</span>
+        </div>
+        <div class="space-y-4">
+          <div data-skill="Flutter Framework" data-pct="82"></div>
+          <div data-skill="Android Development" data-pct="75"></div>
+          <div data-skill="Cross-platform Apps" data-pct="78"></div>
+          <div data-skill="Mobile UI Design" data-pct="70"></div>
+        </div>
+      </div>
+
+      <!-- Database & Infra -->
+      <div class="card p-6 fade-up" style="transition-delay:0.3s">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <span class="font-display font-700 text-sm uppercase tracking-widest" style="font-family:'Syne',sans-serif">Database & Infra</span>
+        </div>
+        <div class="space-y-4">
+          <div data-skill="MySQL" data-pct="85"></div>
+          <div data-skill="PostgreSQL" data-pct="75"></div>
+          <div data-skill="Linux Server" data-pct="70"></div>
+          <div data-skill="Payment Gateway Integration" data-pct="80"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tech badge cloud -->
+    <div class="card p-8 fade-up">
+      <div class="font-mono text-xs text-[var(--muted)] uppercase tracking-widest mb-5">All Technologies</div>
+      <div class="flex flex-wrap gap-2">
+        <span class="badge">PHP</span>
+        <span class="badge">Laravel</span>
+        <span class="badge">Flutter</span>
+        <span class="badge">Dart</span>
+        <span class="badge">Golang</span>
+        <span class="badge">JavaScript</span>
+        <span class="badge">Vue.js</span>
+        <span class="badge">HTML5</span>
+        <span class="badge">CSS3</span>
+        <span class="badge">Tailwind CSS</span>
+        <span class="badge">MySQL</span>
+        <span class="badge">PostgreSQL</span>
+        <span class="badge">REST API</span>
+        <span class="badge">Linux</span>
+        <span class="badge">Git</span>
+        <span class="badge">Android</span>
+        <span class="badge">Web Hosting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== EXPERIENCE & EDUCATION ====== -->
+<section id="experience" class="relative z-10 py-24">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="mb-16 fade-up">
+      <div class="section-label mb-3">03 / Journey</div>
+      <div class="section-title">Experience &amp; <span style="background:linear-gradient(135deg,var(--accent),#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Education</span></div>
+      <div class="accent-line mt-4"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-10">
+
+      <!-- Experience -->
+      <div class="fade-up">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-7 h-7 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center">
+            <svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+          </div>
+          <span class="font-display font-700 uppercase tracking-widest text-sm" style="font-family:'Syne',sans-serif">Work Experience</span>
+        </div>
+
+        <div class="relative pl-10">
+          <div class="timeline-line"></div>
+
+          <div class="relative mb-6">
+            <div class="absolute -left-10 flex">
+              <div class="timeline-dot"></div>
+            </div>
+            <div class="card p-5">
+              <div class="font-mono text-xs text-[var(--accent)] mb-1">2022 – 2025</div>
+              <div class="font-display font-700 text-lg mb-1" style="font-family:'Syne',sans-serif">Freelance Software Developer</div>
+              <div class="text-[var(--muted)] text-sm mb-4 flex items-center gap-2">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Sihanoukville, Cambodia
+              </div>
+              <ul class="space-y-2 text-sm text-[var(--muted)]">
+                <li class="flex gap-2"><span class="text-[var(--accent)] flex-shrink-0">→</span>E-commerce Website Development (Laravel & REST APIs)</li>
+                <li class="flex gap-2"><span class="text-[var(--accent)] flex-shrink-0">→</span>Mobile Application Development (Flutter for Android)</li>
+                <li class="flex gap-2"><span class="text-[var(--accent)] flex-shrink-0">→</span>Payment Gateway Integration</li>
+                <li class="flex gap-2"><span class="text-[var(--accent)] flex-shrink-0">→</span>Linux Server Configuration & Hosting Setup</li>
+                <li class="flex gap-2"><span class="text-[var(--accent)] flex-shrink-0">→</span>API Service Development & Integration</li>
+                <li class="flex gap-2"><span class="text-[var(--accent)] flex-shrink-0">→</span>Database Design & Management</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="fade-up" style="transition-delay:0.15s">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-7 h-7 rounded-lg bg-purple-500/10 flex items-center justify-center">
+            <svg width="14" height="14" fill="none" stroke="#a855f7" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <span class="font-display font-700 uppercase tracking-widest text-sm" style="font-family:'Syne',sans-serif">Education</span>
+        </div>
+
+        <div class="relative pl-10 space-y-5">
+          <div class="timeline-line" style="background:linear-gradient(to bottom,#a855f7,transparent)"></div>
+
+          <!-- University -->
+          <div class="relative">
+            <div class="absolute -left-10 flex">
+              <div class="timeline-dot" style="background:#a855f7;box-shadow:0 0 12px #a855f7"></div>
+            </div>
+            <div class="card p-5">
+              <div class="font-mono text-xs text-purple-400 mb-1">2021 – 2025</div>
+              <div class="font-display font-700 text-lg mb-1" style="font-family:'Syne',sans-serif">Build Bright University</div>
+              <div class="text-[var(--muted)] text-sm mb-4">Bachelor of Software Development</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="proj-tag" style="color:#a855f7;border-color:#a855f733;background:rgba(168,85,247,0.05)">Web Dev PHP & Laravel</span>
+                <span class="proj-tag" style="color:#a855f7;border-color:#a855f733;background:rgba(168,85,247,0.05)">Flutter Mobile</span>
+                <span class="proj-tag" style="color:#a855f7;border-color:#a855f733;background:rgba(168,85,247,0.05)">Database Systems</span>
+                <span class="proj-tag" style="color:#a855f7;border-color:#a855f733;background:rgba(168,85,247,0.05)">OOP & DSA</span>
+                <span class="proj-tag" style="color:#a855f7;border-color:#a855f733;background:rgba(168,85,247,0.05)">Software Engineering</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- High School -->
+          <div class="relative">
+            <div class="absolute -left-10 flex">
+              <div class="timeline-dot" style="background:#a855f7;box-shadow:0 0 12px #a855f7"></div>
+            </div>
+            <div class="card p-5">
+              <div class="font-mono text-xs text-purple-400 mb-1">2019 – 2021</div>
+              <div class="font-display font-700 text-lg mb-1" style="font-family:'Syne',sans-serif">Vik Jea Lai Krong High School</div>
+              <div class="text-[var(--muted)] text-sm">Baccalaureate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROJECTS ====== -->
+<section id="projects" class="relative z-10 py-24">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="mb-16 fade-up">
+      <div class="section-label mb-3">04 / Work</div>
+      <div class="section-title">Featured <span style="background:linear-gradient(135deg,var(--accent),#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Projects</span></div>
+      <div class="accent-line mt-4"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Project 1 -->
+      <div class="card p-6 fade-up group">
+        <div class="w-10 h-10 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center mb-5 text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)] transition-all">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="font-display text-lg font-700 mb-2" style="font-family:'Syne',sans-serif">Custom E-commerce Platform</div>
+        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">Full-featured e-commerce platform with admin panel, product management, and order processing built with Laravel.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="proj-tag">Laravel</span>
+          <span class="proj-tag">MySQL</span>
+          <span class="proj-tag">REST API</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="card p-6 fade-up group" style="transition-delay:0.1s">
+        <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center mb-5 text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-all">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <div class="font-display text-lg font-700 mb-2" style="font-family:'Syne',sans-serif">Mobile Shopping App</div>
+        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">Cross-platform mobile shopping application with real-time notifications and push alerts built with Flutter.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="proj-tag" style="color:#a855f7;border-color:#a855f733;background:rgba(168,85,247,0.05)">Flutter</span>
+          <span class="proj-tag" style="color:#a855f7;border-color:#a855f733;background:rgba(168,85,247,0.05)">Android</span>
+          <span class="proj-tag" style="color:#a855f7;border-color:#a855f733;background:rgba(168,85,247,0.05)">Firebase</span>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="card p-6 fade-up group" style="transition-delay:0.2s">
+        <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center mb-5 text-green-400 group-hover:bg-green-500 group-hover:text-white transition-all">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 17H7a5 5 0 010-10h2M15 7h2a5 5 0 010 10h-2M8 12h8"/></svg>
+        </div>
+        <div class="font-display text-lg font-700 mb-2" style="font-family:'Syne',sans-serif">Inventory Management System</div>
+        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">Integrated inventory tracking system with real-time stock updates, reporting, and multi-location support.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="proj-tag" style="color:#22c55e;border-color:#22c55e33;background:rgba(34,197,94,0.05)">PHP</span>
+          <span class="proj-tag" style="color:#22c55e;border-color:#22c55e33;background:rgba(34,197,94,0.05)">PostgreSQL</span>
+          <span class="proj-tag" style="color:#22c55e;border-color:#22c55e33;background:rgba(34,197,94,0.05)">Vue.js</span>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="card p-6 fade-up group" style="transition-delay:0.3s">
+        <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center mb-5 text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-all">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="font-display text-lg font-700 mb-2" style="font-family:'Syne',sans-serif">Multi-vendor E-commerce</div>
+        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">Multi-vendor marketplace solution allowing multiple sellers to manage their own storefront and products.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="proj-tag" style="color:#f97316;border-color:#f9731633;background:rgba(249,115,22,0.05)">Laravel</span>
+          <span class="proj-tag" style="color:#f97316;border-color:#f9731633;background:rgba(249,115,22,0.05)">Tailwind</span>
+          <span class="proj-tag" style="color:#f97316;border-color:#f9731633;background:rgba(249,115,22,0.05)">JavaScript</span>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="card p-6 fade-up group" style="transition-delay:0.4s">
+        <div class="w-10 h-10 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center mb-5 text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)] transition-all">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="font-display text-lg font-700 mb-2" style="font-family:'Syne',sans-serif">Payment Processing System</div>
+        <p class="text-[var(--muted)] text-sm leading-relaxed mb-4">Secure payment gateway integration with multiple payment providers and transaction management dashboard.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="proj-tag">PHP</span>
+          <span class="proj-tag">API</span>
+          <span class="proj-tag">MySQL</span>
+        </div>
+      </div>
+
+      <!-- CTA card -->
+      <div class="card p-6 fade-up flex flex-col items-center justify-center text-center border-dashed" style="transition-delay:0.5s;border-style:dashed">
+        <div class="w-10 h-10 rounded-xl border border-[var(--border)] flex items-center justify-center mb-4 text-[var(--muted)]">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="font-mono text-xs text-[var(--muted)] mb-1">More coming soon</div>
+        <div class="text-sm text-[var(--muted)]">Currently working on new projects</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ABOUT / PERSONAL ====== -->
+<section class="relative z-10 py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+
+      <!-- Languages -->
+      <div class="card p-8 fade-up">
+        <div class="font-display font-700 text-xl mb-6" style="font-family:'Syne',sans-serif">Languages</div>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🇰🇭</span>
+              <div>
+                <div class="font-semibold">Khmer</div>
+                <div class="text-xs text-[var(--muted)] font-mono">Native Language</div>
+              </div>
+            </div>
+            <div class="font-mono text-xs text-[var(--accent)] px-3 py-1 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/5">Native</div>
+          </div>
+          <div class="flex items-center justify-between p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🇬🇧</span>
+              <div>
+                <div class="font-semibold">English</div>
+                <div class="text-xs text-[var(--muted)] font-mono">Professional Proficiency</div>
+              </div>
+            </div>
+            <div class="font-mono text-xs text-purple-400 px-3 py-1 rounded-full border border-purple-400/30 bg-purple-500/5">Good</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interests -->
+      <div class="card p-8 fade-up" style="transition-delay:0.15s">
+        <div class="font-display font-700 text-xl mb-6" style="font-family:'Syne',sans-serif">Interests & Hobbies</div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <span class="text-xl">💻</span>
+            <span class="text-sm text-[var(--muted)]">New Technologies</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <span class="text-xl">📚</span>
+            <span class="text-sm text-[var(--muted)]">Technical Books</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <span class="text-xl">🎨</span>
+            <span class="text-sm text-[var(--muted)]">Photo Designing</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <span class="text-xl">🎾</span>
+            <span class="text-sm text-[var(--muted)]">Playing Tennis</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <span class="text-xl">🎵</span>
+            <span class="text-sm text-[var(--muted)]">Listening to Music</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <span class="text-xl">🎬</span>
+            <span class="text-sm text-[var(--muted)]">Watching Movies</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section id="contact" class="relative z-10 py-24">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="mb-16 fade-up text-center">
+      <div class="section-label mb-3">05 / Contact</div>
+      <div class="section-title">Let's <span style="background:linear-gradient(135deg,var(--accent),#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Connect</span></div>
+      <div class="accent-line mt-4 mx-auto"></div>
+      <p class="text-[var(--muted)] mt-6 max-w-lg mx-auto text-sm leading-relaxed">
+        I'm actively looking for new opportunities. Whether you have a project in mind or just want to chat, my inbox is always open.
+      </p>
+    </div>
+
+    <div class="max-w-2xl mx-auto space-y-4 fade-up">
+      <a href="mailto:layhorth14@gmail.com" class="contact-item">
+        <div class="contact-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="font-mono text-xs text-[var(--muted)] uppercase tracking-wider mb-0.5">Email</div>
+          <div class="text-sm font-medium">layhorth14@gmail.com</div>
+        </div>
+        <div class="ml-auto text-[var(--muted)]">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="tel:+85596601905" class="contact-item">
+        <div class="contact-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+        </div>
+        <div>
+          <div class="font-mono text-xs text-[var(--muted)] uppercase tracking-wider mb-0.5">Phone</div>
+          <div class="text-sm font-medium">+855 96 601 1905</div>
+        </div>
+        <div class="ml-auto text-[var(--muted)]">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <div class="contact-item cursor-default">
+        <div class="contact-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="font-mono text-xs text-[var(--muted)] uppercase tracking-wider mb-0.5">Location</div>
+          <div class="text-sm font-medium">Phnom Penh City, Cambodia 🇰🇭</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="relative z-10 border-t border-[var(--border)] py-8">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="font-mono text-xs text-[var(--muted)]">
+      © 2025 Soung Layhorth — Built for opportunities
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="status-dot"></div>
+      <span class="font-mono text-xs text-[var(--muted)]">Available for full-time & freelance</span>
+    </div>
+    <div class="font-mono text-xs text-[var(--muted)]">
+      Phnom Penh, Cambodia 🇰🇭
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // ====== Typewriter ======
+  const phrases = [
+    'Laravel Developer',
+    'Flutter Developer',
+    'Full Stack Engineer',
+    'API Architect',
+    'Mobile App Developer',
+  ];
+  let pi = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typewriter');
+
+  function type() {
+    const current = phrases[pi];
+    if (!deleting) {
+      el.textContent = current.slice(0, ci + 1);
+      ci++;
+      if (ci === current.length) {
+        deleting = true;
+        setTimeout(type, 1800);
+        return;
+      }
+    } else {
+      el.textContent = current.slice(0, ci - 1);
+      ci--;
+      if (ci === 0) {
+        deleting = false;
+        pi = (pi + 1) % phrases.length;
+      }
+    }
+    setTimeout(type, deleting ? 60 : 90);
+  }
+  type();
+
+  // ====== Skill bars ======
+  function buildSkillBars() {
+    document.querySelectorAll('[data-skill]').forEach(div => {
+      const skill = div.dataset.skill;
+      const pct = div.dataset.pct;
+      div.innerHTML = `
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-sm text-[var(--text)]" style="font-family:'Outfit',sans-serif">${skill}</span>
+          <span class="font-mono text-xs text-[var(--muted)]">${pct}%</span>
+        </div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-target="${pct}"></div>
+        </div>
+      `;
+    });
+  }
+  buildSkillBars();
+
+  // ====== Intersection Observer ======
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate skill bars
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.target + '%';
+        });
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  // Also observe skill cards to trigger bar animation
+  document.querySelectorAll('.card').forEach(card => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.target + '%';
+          });
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    observer.observe(card);
+  });
+
+  // ====== Mobile menu ======
+  function toggleMenu() {
+    const m = document.getElementById('mobile-menu');
+    m.classList.toggle('open');
+    m.classList.toggle('hidden');
+  }
+
+  // ====== Active nav highlight ======
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
